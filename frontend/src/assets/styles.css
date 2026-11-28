@@ -1,0 +1,228 @@
+/* Global styles shared by every view. Component-specific styles live in each .vue file. */
+
+:root {
+  --color-bg: #f1f5f9;
+  --color-surface: #ffffff;
+  --color-text: #0f172a;
+  --color-muted: #475569;
+  --color-border: #d3dbe6;
+  --color-control-border: #64748b;
+  --color-stripe: #f8fafc;
+  --color-header: #0f2a5e;
+  --color-primary: #1d4ed8;
+  --color-primary-dark: #1e3a8a;
+  --color-primary-soft: #eaf1fe;
+  --color-success: #14532d;
+  --color-success-soft: #e8f8ee;
+  --color-danger: #b91c1c;
+  --color-danger-dark: #991b1b;
+  --color-danger-soft: #fdecec;
+  --radius: 0.75rem;
+  --radius-small: 0.4rem;
+  --shadow: 0 1px 3px rgb(15 23 42 / 8%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+  /* Very long names must wrap instead of stretching the page. */
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2 {
+  line-height: 1.25;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: 54rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.page {
+  padding-block: 1.75rem 3rem;
+}
+
+.page:focus {
+  outline: none;
+}
+
+.page h1 {
+  margin-bottom: 1.25rem;
+  font-size: 1.75rem;
+}
+
+.stack {
+  display: grid;
+  gap: 1.25rem;
+}
+
+/* A grid item must be allowed to shrink, or wide content overflows small screens. */
+.stack > * {
+  min-width: 0;
+}
+
+.hint {
+  margin-bottom: 1rem;
+  color: var(--color-muted);
+}
+
+.skip-link {
+  position: absolute;
+  top: -10rem;
+  left: 1rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  background: var(--color-surface);
+  border-radius: var(--radius-small);
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* An alert shown above a table needs room before the table caption. */
+.card .alert:has(~ .table-wrapper) {
+  margin-block: 0 0.75rem;
+}
+
+/* Forms */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+
+.form-actions {
+  margin-top: 1.25rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.field label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.control {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: inherit;
+  background: var(--color-surface);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-small);
+}
+
+.control:disabled {
+  background: var(--color-bg);
+  cursor: wait;
+}
+
+.control[aria-invalid='true'] {
+  border: 2px solid var(--color-danger);
+}
+
+.field__error {
+  color: var(--color-danger);
+  font-size: 0.9rem;
+}
+
+/* Buttons */
+
+.button {
+  display: inline-block;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.15rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-small);
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.button--secondary {
+  color: var(--color-primary);
+  background: var(--color-surface);
+}
+
+.button--secondary:hover:not(:disabled) {
+  background: var(--color-primary-soft);
+}
+
+.button--danger {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.button--danger:hover:not(:disabled) {
+  background: var(--color-danger-dark);
+}
+
+.button--small {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions .button {
+    width: 100%;
+  }
+}
